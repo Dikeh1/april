@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Microsoft Teams Meeting</title>
+<style>
+    body {
+        margin: 0;
+        font-family: Segoe UI, Arial, sans-serif;
+        background-color: #1f1f1f;
+        color: white;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        overflow: hidden;
+    }
+    .container {
+        text-align: center;
+    }
+    .logo {
+        font-size: 28px;
+        margin-bottom: 20px;
+    }
+    .join-box {
+        background: #2b2b2b;
+        padding: 30px;
+        border-radius: 10px;
+        box-shadow: 0 0 20px rgba(0,0,0,0.5);
+    }
+    .button {
+        background: #6264a7;
+        border: none;
+        padding: 12px 20px;
+        color: white;
+        font-size: 16px;
+        border-radius: 5px;
+        cursor: pointer;
+        margin-top: 15px;
+    }
+    .hidden {
+        display: none;
+    }
+    .chaos {
+        position: absolute;
+        width: 150px;
+    }
+</style>
+</head>
+<body>
+
+<div class="container" id="fakeTeams">
+    <div class="logo">Microsoft Teams</div>
+    <div class="join-box">
+        <h2>Join your meeting</h2>
+        <p>Connecting to audio...</p>
+        <button class="button" onclick="startPrank()">Join now</button>
+    </div>
+</div>
+
+<div id="prank" class="hidden"></div>
+
+<audio id="audio" src="https://www.myinstants.com/media/sounds/crazy-frog.mp3"></audio>
+
+<script>
+function startPrank() {
+    document.getElementById('fakeTeams').style.display = 'none';
+    document.getElementById('prank').classList.remove('hidden');
+
+    const audio = document.getElementById('audio');
+    audio.play();
+
+    for (let i = 0; i < 15; i++) {
+        let clown = document.createElement('img');
+        clown.src = 'https://media.giphy.com/media/l0MYt5jPR6QX5pnqM/giphy.gif';
+        clown.className = 'chaos';
+        clown.style.top = Math.random() * window.innerHeight + 'px';
+        clown.style.left = Math.random() * window.innerWidth + 'px';
+        document.body.appendChild(clown);
+    }
+
+    for (let i = 0; i < 10; i++) {
+        let donkey = document.createElement('img');
+        donkey.src = 'https://media.giphy.com/media/QTrG6mjkHEkpFR3DqX/giphy.gif';
+        donkey.className = 'chaos';
+        donkey.style.top = Math.random() * window.innerHeight + 'px';
+        donkey.style.left = Math.random() * window.innerWidth + 'px';
+        document.body.appendChild(donkey);
+    }
+
+    // screen shake
+    let shake = setInterval(() => {
+        document.body.style.transform = `translate(${Math.random()*10}px, ${Math.random()*10}px)`;
+    }, 50);
+
+    // popup chaos
+    setInterval(() => {
+        alert('🤡 YOU GOT APRIL FOOL’D 🤡');
+    }, 3000);
+}
+</script>
+
+</body>
+</html>
